@@ -82,7 +82,10 @@ dt { font-weight: 700; margin-top: 26px; color: var(--paper); }
 dd { margin: 6px 0 0; color: #cfd7ee; }
 
 footer { margin-top: 70px; padding: 26px 0 44px; border-top: 1px solid var(--ink); color: var(--soft); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: flex-end; }
+/* Whose game it is: the Phobos Works mark and name, over the line that says so in words */
+footer .maker { display: flex; flex-direction: column; gap: 12px; }
+footer .maker img { width: 182px; height: 34px; margin-left: -3px; opacity: .92; }
 footer a { color: var(--soft); }
 
 /* Tablets upright: two facts across */

@@ -1,6 +1,6 @@
 # Minamo Racing: the website
 
-The public pages for Minamo Racing, served by GitHub Pages at https://minamo.ph0bos.io.
+The public pages for Minamo Racing, served by GitHub Pages at https://minamo.phobos.works.
 
 - `index.html`: the game.
 - `privacy/`: the privacy policy. The App Store and the game both link to it, so keep its address.

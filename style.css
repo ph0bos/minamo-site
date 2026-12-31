@@ -57,7 +57,7 @@ p { margin: 0 0 16px; }
 
 /* The film */
 .film { margin: 28px 0 8px; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 590; background: #000; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31, 224, 245, 0.18), 0 18px 50px rgba(0, 0, 0, 0.6); }
+.film video { cursor: pointer; display: block; width: 100%; height: auto; aspect-ratio: 1280 / 590; background: #000; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31, 224, 245, 0.18), 0 18px 50px rgba(0, 0, 0, 0.6); }
 
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 28px 0 8px; padding: 0; list-style: none; }
 .shots li.wide { grid-column: 1 / -1; }

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#02050e">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
     <p class="soft">iPhone, iPad and Apple TV. Free to start, with no adverts.</p>
 
     <div class="film">
-      <video controls muted loop playsinline preload="none" poster="assets/film-poster.jpg" width="1280" height="590" aria-label="Half a minute of Minamo Racing: slides and boosts through Neo Tokyo at night, the snow line on Mount Fuji, a forest road, and the garage. No sound.">
+      <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="assets/film-poster.jpg" width="1280" height="590" aria-label="Half a minute of Minamo Racing: slides and boosts through Neo Tokyo at night, the snow line on Mount Fuji, a forest road, and the garage. No sound.">
         <source src="assets/minamo-854.mp4" type="video/mp4" media="(max-width: 720px)">
         <source src="assets/minamo-1280.mp4" type="video/mp4">
         <a href="assets/minamo-1280.mp4">Watch the film</a>
@@ -79,15 +79,18 @@
 </footer>
 
 <script>
-// The film plays while it is in view and stops when it is not. Nothing loads until then, and it stays still for anyone who asks for less motion.
+// The film plays by itself, round and round, with nothing drawn over it. It rests while it is off the screen,
+// a tap stops or starts it, and it waits for that tap for anyone who asks for less motion.
 (function () {
   var film = document.querySelector('.film video');
-  if (!film || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  new IntersectionObserver(function (seen) {
-    seen.forEach(function (one) {
-      if (one.isIntersecting) { var p = film.play(); if (p) p.catch(function () {}); } else film.pause();
-    });
-  }, { threshold: 0.5 }).observe(film);
+  if (!film) return;
+  function go() { var p = film.play(); if (p) p.catch(function () {}); }
+  film.addEventListener('click', function () { if (film.paused) go(); else film.pause(); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { film.removeAttribute('autoplay'); film.pause(); return; }
+  go();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (seen) {
+    seen.forEach(function (one) { if (one.isIntersecting) go(); else film.pause(); });
+  }, { threshold: 0.2 }).observe(film);
 })();
 </script>
 

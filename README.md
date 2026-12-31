@@ -1,5 +1,7 @@
 # Minamo Racing: the website
 
+A game by Phobos Works.
+
 The public pages for Minamo Racing, served by GitHub Pages at https://minamo.phobos.works.
 
 - `index.html`: the game.

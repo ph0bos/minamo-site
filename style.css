@@ -19,6 +19,8 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
+body { overflow-wrap: break-word; }
+
 a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: #fff; }
 
@@ -26,12 +28,12 @@ a:hover { color: #fff; }
 .narrow { max-width: 720px; }
 
 /* The top bar: the icon and the name, as the artwork draws them */
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
-.bar .home { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.bar .icon { width: 44px; height: 44px; border-radius: 10px; }
-.bar .name { height: 44px; width: auto; mix-blend-mode: screen; }
-.bar nav { display: flex; gap: 22px; }
-.bar nav a { color: var(--soft); text-decoration: none; text-transform: uppercase; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; padding-block: 12px; }
+.bar .home { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
+.bar .icon { width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31, 224, 245, 0.3); }
+.bar .name { height: 40px; width: auto; max-width: none; mix-blend-mode: screen; }
+.bar nav { display: flex; gap: 22px; margin-left: auto; }
+.bar nav a { padding: 12px 0; white-space: nowrap; color: var(--soft); text-decoration: none; text-transform: uppercase; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; }
 .bar nav a:hover, .bar nav a[aria-current] { color: var(--paper); }
 
 /* The opening picture */
@@ -50,7 +52,7 @@ p { margin: 0 0 16px; }
 .big { font-size: clamp(18px, 2.2vw, 22px); color: var(--paper); max-width: 46em; }
 .soft { color: var(--soft); }
 
-.soon { display: inline-block; margin: 14px 0 8px; padding: 12px 22px; background: var(--cyan); color: var(--night); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.06em; transform: skewX(-8deg); }
+.soon { display: inline-block; max-width: 100%; margin: 14px 0 8px; padding: 12px 22px; background: var(--cyan); color: var(--night); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.06em; transform: skewX(-8deg); }
 .soon span { display: inline-block; transform: skewX(8deg); }
 
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 28px 0 8px; padding: 0; list-style: none; }
@@ -66,7 +68,7 @@ p { margin: 0 0 16px; }
 .facts span { color: var(--soft); font-size: 15px; }
 
 /* The pages of words */
-.page { padding: 26px 0 10px; }
+.page { padding-block: 26px 10px; }
 .page h2 { font-size: 20px; margin-top: 38px; }
 .page ul { padding-left: 22px; margin: 0 0 16px; }
 .page li { margin-bottom: 8px; }
@@ -79,11 +81,38 @@ footer { margin-top: 70px; padding: 26px 0 44px; border-top: 1px solid var(--ink
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer a { color: var(--soft); }
 
+/* Tablets upright: two facts across */
+@media (max-width: 900px) {
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .facts li:nth-child(n) b { color: var(--cyan); }
+  .facts li:nth-child(3n+2) b { color: var(--magenta); }
+  .facts li:nth-child(3n) b { color: var(--amber); }
+}
+
+/* Phones */
 @media (max-width: 720px) {
-  .shots { grid-template-columns: 1fr; }
+  body { font-size: 16px; }
+  .wrap { padding-inline: 20px; }
+  .shots { grid-template-columns: 1fr; gap: 14px; }
   .facts { grid-template-columns: 1fr; gap: 16px; }
-  .bar .name { height: 34px; }
-  .bar .icon { width: 36px; height: 36px; }
-  .bar nav { gap: 14px; }
+  .bar { padding-block: 8px; }
+  .bar .home { gap: 10px; }
+  .bar .name { height: 30px; }
+  .bar .icon { width: 36px; height: 36px; border-radius: 8px; }
+  .bar nav { gap: 18px; }
   .lead { margin-top: -10px; }
+  .short { font-size: 18px; padding-left: 14px; }
+  h2 { margin-top: 38px; }
+  footer { margin-top: 48px; }
+}
+
+/* The narrowest phones */
+@media (max-width: 380px) {
+  .wrap { padding-inline: 16px; }
+  .bar .home { gap: 8px; }
+  .bar .name { height: 26px; }
+  .bar .icon { width: 32px; height: 32px; }
+  .bar nav { gap: 14px; }
+  .bar nav a { font-size: 12px; letter-spacing: 0.08em; }
+  .soon { padding: 11px 16px; font-size: 15px; }
 }

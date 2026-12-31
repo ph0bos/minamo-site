@@ -55,6 +55,10 @@ p { margin: 0 0 16px; }
 .soon { display: inline-block; max-width: 100%; margin: 14px 0 8px; padding: 12px 22px; background: var(--cyan); color: var(--night); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0.06em; transform: skewX(-8deg); }
 .soon span { display: inline-block; transform: skewX(8deg); }
 
+/* The film */
+.film { margin: 28px 0 8px; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 590; background: #000; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31, 224, 245, 0.18), 0 18px 50px rgba(0, 0, 0, 0.6); }
+
 .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 28px 0 8px; padding: 0; list-style: none; }
 .shots li.wide { grid-column: 1 / -1; }
 .shots img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px rgba(31, 224, 245, 0.18), 0 18px 50px rgba(0, 0, 0, 0.6); }

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#02050e">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -37,6 +37,14 @@
     <p class="big soft">Minamo is an arcade racer on that road. The race is the Night Tide, and the tenth place on its grid has stood empty for ten years. Take it. Pass a gate in time and it holds for you. Miss one and the tide is in.</p>
     <p class="soon"><span>Coming to the App Store</span></p>
     <p class="soft">iPhone, iPad and Apple TV. Free to start, with no adverts.</p>
+
+    <div class="film">
+      <video controls muted loop playsinline preload="none" poster="assets/film-poster.jpg" width="1280" height="590" aria-label="Half a minute of Minamo Racing: slides and boosts through Neo Tokyo at night, the snow line on Mount Fuji, a forest road, and the garage. No sound.">
+        <source src="assets/minamo-854.mp4" type="video/mp4" media="(max-width: 720px)">
+        <source src="assets/minamo-1280.mp4" type="video/mp4">
+        <a href="assets/minamo-1280.mp4">Watch the film</a>
+      </video>
+    </div>
 
     <ul class="shots">
       <li class="wide"><img src="assets/shot-03.jpg" alt="Beat the floodgates: every gate adds time. Miss one and the tide is in." width="1400" height="644" loading="lazy"></li>
@@ -69,6 +77,19 @@
     <span><a href="support/">Support</a> · <a href="privacy/">Privacy policy</a></span>
   </div>
 </footer>
+
+<script>
+// The film plays while it is in view and stops when it is not. Nothing loads until then, and it stays still for anyone who asks for less motion.
+(function () {
+  var film = document.querySelector('.film video');
+  if (!film || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(function (seen) {
+    seen.forEach(function (one) {
+      if (one.isIntersecting) { var p = film.play(); if (p) p.catch(function () {}); } else film.pause();
+    });
+  }, { threshold: 0.5 }).observe(film);
+})();
+</script>
 
 </body>
 </html>
